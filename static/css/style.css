@@ -562,7 +562,29 @@ h1 {
     transform: translateY(-1px);
 }
 
-.btn-tweet svg, .btn-secondary svg, .btn-primary svg {
+.card-actions {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.btn-copy {
+    background: transparent;
+    color: var(--text-secondary);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 20px;
+    font-size: 0.8rem;
+    padding: 0.45rem 1.1rem;
+    gap: 0.4rem;
+}
+
+.btn-copy:hover {
+    background: rgba(255, 255, 255, 0.05);
+    border-color: rgba(255, 255, 255, 0.25);
+    color: white;
+    transform: translateY(-1px);
+}
+
+.btn-copy svg, .btn-tweet svg, .btn-secondary svg, .btn-primary svg {
     width: 16px;
     height: 16px;
 }
