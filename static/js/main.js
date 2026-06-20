@@ -7,6 +7,7 @@ let activeFilter = 'all';
 let searchQuery = '';
 let activeSort = 'newest';
 let currentTweetData = null;
+let currentTheme = localStorage.getItem('theme') || 'dark';
 
 // Emojis list to cycle through in the tweet composer
 const COMPOSER_EMOJIS = ['📢', '🚀', '💡', '🔥', '🛠️', '⚡'];
@@ -25,6 +26,9 @@ const elements = {
     emptyState: document.getElementById('empty-state'),
     notesContainer: document.getElementById('notes-container'),
     exportCsvBtn: document.getElementById('export-csv-btn'),
+    themeToggleBtn: document.getElementById('theme-toggle-btn'),
+    themeIconDark: document.getElementById('theme-icon-dark'),
+    themeIconLight: document.getElementById('theme-icon-light'),
     
     // Modal elements
     tweetModal: document.getElementById('tweet-modal'),
@@ -52,6 +56,7 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 function initApp() {
+    applyTheme(currentTheme);
     loadReleases();
     setupEventListeners();
 }
@@ -68,6 +73,11 @@ function setupEventListeners() {
         elements.exportCsvBtn.addEventListener('click', () => {
             exportToCSV();
         });
+    }
+
+    // Theme Toggle button
+    if (elements.themeToggleBtn) {
+        elements.themeToggleBtn.addEventListener('click', toggleTheme);
     }
 
     // Search input
@@ -635,4 +645,26 @@ function exportToCSV() {
     URL.revokeObjectURL(url);
     
     showToast(`Exported ${filteredUpdates.length} updates to CSV!`, 'success');
+}
+
+// Apply light or dark theme variables
+function applyTheme(theme) {
+    if (theme === 'light') {
+        document.documentElement.setAttribute('data-theme', 'light');
+        if (elements.themeIconDark) elements.themeIconDark.classList.add('hidden');
+        if (elements.themeIconLight) elements.themeIconLight.classList.remove('hidden');
+    } else {
+        document.documentElement.removeAttribute('data-theme');
+        if (elements.themeIconLight) elements.themeIconLight.classList.add('hidden');
+        if (elements.themeIconDark) elements.themeIconDark.classList.remove('hidden');
+    }
+    localStorage.setItem('theme', theme);
+    currentTheme = theme;
+}
+
+// Toggle between light and dark themes
+function toggleTheme() {
+    const nextTheme = currentTheme === 'dark' ? 'light' : 'dark';
+    applyTheme(nextTheme);
+    showToast(`Switched to ${nextTheme} mode`, 'info');
 }

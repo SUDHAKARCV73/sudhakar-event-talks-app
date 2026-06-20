@@ -295,7 +295,7 @@ h1 {
     border: 1px solid var(--border-color);
     padding: 0.8rem 1.2rem 0.8rem 3rem;
     border-radius: 12px;
-    color: white;
+    color: var(--text-primary);
     font-size: 0.95rem;
     font-family: inherit;
     transition: var(--transition-fast);
@@ -367,7 +367,7 @@ h1 {
 .select-input:focus {
     outline: none;
     border-color: var(--color-announcement);
-    color: white;
+    color: var(--text-primary);
 }
 
 /* Grid & Cards Feed */
@@ -517,6 +517,15 @@ h1 {
     cursor: pointer;
     transition: var(--transition-fast);
     border: none;
+}
+
+.btn-icon-only {
+    padding: 0.65rem;
+    width: 40px;
+    height: 40px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
 }
 
 .btn-primary {
@@ -1070,4 +1079,74 @@ h1 {
     .modal-body {
         overflow-y: auto;
     }
+}
+
+/* Light Mode Variables Override */
+[data-theme="light"] {
+    --bg-main: #f8fafc;
+    --bg-grid: #ffffff;
+    --bg-card: rgba(255, 255, 255, 0.7);
+    --bg-card-hover: rgba(255, 255, 255, 0.95);
+    --border-color: rgba(0, 0, 0, 0.08);
+    --border-color-hover: rgba(0, 0, 0, 0.15);
+    
+    --text-primary: #0f172a;
+    --text-secondary: #475569;
+    --text-muted: #64748b;
+}
+
+[data-theme="light"] .space-bg {
+    background: radial-gradient(circle at 50% 50%, #f8fafc 0%, #e2e8f0 100%);
+}
+
+[data-theme="light"] .glow-orb {
+    mix-blend-mode: multiply;
+    opacity: 0.12;
+}
+
+[data-theme="light"] .search-box input {
+    background: rgba(0, 0, 0, 0.02);
+}
+
+[data-theme="light"] .search-box input:focus {
+    background: rgba(0, 0, 0, 0.04);
+}
+
+[data-theme="light"] .select-input {
+    background-color: var(--bg-card);
+}
+
+[data-theme="light"] .modal-container {
+    background: #ffffff;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15);
+}
+
+[data-theme="light"] .modal-header {
+    border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+[data-theme="light"] .x-composer {
+    background: rgba(0, 0, 0, 0.02);
+    border: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+[data-theme="light"] .composer-input-area textarea {
+    color: var(--text-primary);
+}
+
+[data-theme="light"] .composer-toolbar {
+    border-top: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+[data-theme="light"] .btn-helper {
+    background: rgba(0, 0, 0, 0.02);
+}
+
+[data-theme="light"] .btn-helper:hover {
+    color: var(--text-primary);
+    background: rgba(0, 0, 0, 0.06);
+}
+
+[data-theme="light"] .toast {
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
 }
